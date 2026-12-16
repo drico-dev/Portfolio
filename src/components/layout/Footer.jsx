@@ -4,15 +4,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-ink-100 dark:border-ink-800">
-      <div className="section-shell py-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <footer className="relative bg-navy-900 dark:bg-navy-950 text-white">
+      <div className="section-shell border-t border-white/10 py-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-2">
-          <a href="#accueil" className="font-display font-semibold text-lg text-ink-950 dark:text-white">
-            <span className="text-azure-600 dark:text-azure-400">{"<"}</span>
+          <a href="#accueil" className="font-display font-semibold text-lg text-white">
+            <span className="text-azure-300">{"<"}</span>
             {personalInfo.initials}
-            <span className="text-azure-600 dark:text-azure-400">{" />"}</span>
+            <span className="text-azure-300">{" />"}</span>
           </a>
-          <p className="text-sm text-ink-500 dark:text-ink-400 max-w-xs">{personalInfo.tagline}</p>
+          <p className="text-sm text-azure-100/70 max-w-xs">{personalInfo.tagline}</p>
         </div>
 
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -20,7 +20,7 @@ export default function Footer() {
             <li key={link.id}>
               <a
                 href={link.href}
-                className="text-sm text-ink-500 dark:text-ink-400 hover:text-azure-600 dark:hover:text-azure-400 transition-colors"
+                className="text-sm text-azure-100/70 hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -36,7 +36,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-9 h-9 flex items-center justify-center rounded-full border border-ink-200 dark:border-ink-700 text-ink-500 dark:text-ink-400 hover:text-azure-600 dark:hover:text-azure-400 hover:border-azure-500/50 transition-colors"
+                className="w-9 h-9 flex items-center justify-center rounded-full border border-white/15 text-azure-100/80 hover:text-white hover:bg-white/10 hover:border-white/30 transition-colors"
               >
                 <Icon size={16} />
               </a>
@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
 
       <div className="section-shell pb-8">
-        <p className="text-xs font-mono text-ink-400 dark:text-ink-600">
+        <p className="text-xs font-mono text-azure-100/50">
           © {year} {personalInfo.name}. Tous droits réservés.
         </p>
       </div>

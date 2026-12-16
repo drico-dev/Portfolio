@@ -31,6 +31,14 @@
   --color-azure-200: #93c5fd;
   --color-azure-100: #dbeafe;
 
+  /* Bleu nuit (sections sombres) et gris bleuté (fonds clairs) */
+  --color-navy-950: #050d33;
+  --color-navy-900: #0a1a52;
+  --color-navy-800: #13286e;
+  --color-mist-200: #d6dbe8;
+  --color-mist-100: #e5e9f2;
+  --color-mist-50: #eef1f7;
+
   --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -40,8 +48,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Quand Lenis gère le défilement, le smooth natif doit être coupé (sinon double lissage) */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
   body {
-    @apply bg-white text-ink-900 font-body antialiased transition-colors duration-300;
+    @apply bg-mist-50 text-ink-900 font-body antialiased transition-colors duration-300;
   }
 
   html.dark body {
@@ -76,6 +89,18 @@
 
   .surface {
     @apply bg-white dark:bg-ink-900 border border-ink-100 dark:border-ink-700;
+  }
+
+  /* Carte en verre dépoli, pour les fonds bleu nuit ou photo */
+  .glass {
+    @apply bg-white/8 border border-white/12 backdrop-blur-md;
+  }
+
+  /* Halo bleu des sections bleu nuit */
+  .navy-glow {
+    background-image:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgb(59 130 246 / 0.35), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 100% 55%, rgb(37 99 235 / 0.22), transparent 70%);
   }
 
   .grid-fade-mask {

@@ -1,73 +1,107 @@
 import { useState } from "react";
-import { motion } from "motion/react";
-import { ArrowUpRight, LayoutTemplate } from "lucide-react";
+import { LayoutTemplate } from "lucide-react";
 import Badge from "./Badge.jsx";
+import PillButton from "./PillButton.jsx";
+import { GithubIcon } from "./BrandIcons.jsx";
 
 /**
- * Carte projet de la section Réalisations.
- * Reçoit un objet projet — voir portfolioData.js -> projects
+ * Grande carte projet de la section Réalisations : texte d'un côté, aperçu
+ * dans une fenêtre de navigateur posée sur un fond dégradé de l'autre.
+ * Le côté de l'image alterne d'une carte à l'autre (`index`).
  *
- * Si `image` ne charge pas (photo pas encore ajoutée dans /public/assets/projects),
- * une vignette de repli est affichée à la place, pour ne jamais casser la mise en page.
+ * Si `image` ne charge pas (capture pas encore ajoutée dans /public/assets/projects),
+ * une vignette de repli est affichée, pour ne jamais casser la mise en page.
  */
 export default function ProjectCard({ project, index = 0 }) {
   const { title, description, image, stack = [], links = {}, icon: Icon, category } = project;
   const [imageFailed, setImageFailed] = useState(false);
-  const hasLink = links.demo || links.code;
+  const imageFirst = index % 2 === 1;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.55, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6 }}
-      className="group surface rounded-2xl overflow-hidden flex flex-col hover:border-azure-500/50 transition-colors duration-200"
+    <article
+      className="project-card group relative grid gap-8 overflow-hidden rounded-[2rem] border border-white dark:border-white/8
+        bg-white dark:bg-ink-900 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10
+        shadow-[0_30px_60px_-30px_rgb(5_7_13/0.25)] dark:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]"
     >
-      {/* Aperçu façon fenêtre de navigateur */}
-      <div className="relative aspect-[16/10] bg-ink-50 dark:bg-ink-800 overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-8 bg-ink-100/80 dark:bg-ink-900/80 backdrop-blur flex items-center gap-1.5 px-3 z-10">
-          <span className="w-2.5 h-2.5 rounded-full bg-ink-300 dark:bg-ink-600" />
-          <span className="w-2.5 h-2.5 rounded-full bg-ink-300 dark:bg-ink-600" />
-          <span className="w-2.5 h-2.5 rounded-full bg-ink-300 dark:bg-ink-600" />
+      {/* Texte */}
+      <div className={`relative flex flex-col justify-between gap-8 lg:col-span-5 ${imageFirst ? "lg:order-2" : ""}`}>
+        <div className="flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <Badge tone="azure">{category}</Badge>
+            <span aria-hidden="true" className="font-display text-6xl sm:text-7xl font-semibold leading-none tracking-tighter text-ink-950/6 dark:text-white/6">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-ink-950 dark:text-white">
+            {title}
+          </h3>
+          <p className="text-sm sm:text-base leading-relaxed text-ink-500 dark:text-ink-400">{description}</p>
+          <ul className="flex flex-wrap gap-2">
+            {stack.map((tech) => (
+              <li key={tech}>
+                <Badge>{tech}</Badge>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {!imageFailed ? (
-          <img
-            src={image}
-            alt={`Aperçu du projet ${title}`}
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-            className="w-full h-full object-cover pt-8 transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div className="w-full h-full pt-8 flex items-center justify-center text-ink-300 dark:text-ink-600">
-            {Icon ? <Icon size={40} strokeWidth={1.25} /> : <LayoutTemplate size={40} strokeWidth={1.25} />}
+        {(links.demo || links.code) && (
+          <div className="flex flex-wrap items-center gap-5">
+            {links.demo && (
+              <PillButton href={links.demo} target="_blank" rel="noopener noreferrer">
+                Voir le site
+              </PillButton>
+            )}
+            {links.code && (
+              <a
+                href={links.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-azure-600 dark:hover:text-azure-400 transition-colors"
+              >
+                <GithubIcon size={16} /> Code source
+              </a>
+            )}
           </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-3 p-6 flex-1">
-        <div className="flex items-center justify-between gap-3">
-          <Badge tone="azure">{category}</Badge>
-          {hasLink && (
-            <div className="flex items-center gap-1 text-ink-400 dark:text-ink-500 group-hover:text-azure-600 dark:group-hover:text-azure-400 transition-colors">
-              <ArrowUpRight size={16} />
-            </div>
-          )}
+      {/* Aperçu */}
+      <div
+        className={`relative overflow-hidden rounded-3xl bg-linear-to-br from-azure-600 via-azure-500 to-azure-200 dark:to-azure-800
+          p-4 sm:p-8 lg:p-10 lg:col-span-7 ${imageFirst ? "lg:order-1" : ""}`}
+      >
+        {/* Décor : anneaux et halo */}
+        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/25" />
+        <div aria-hidden="true" className="absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full border border-white/15" />
+        <div aria-hidden="true" className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-white/30 blur-3xl" />
+
+        <div
+          className="project-frame relative overflow-hidden rounded-xl bg-white dark:bg-ink-800 shadow-2xl shadow-navy-950/30
+            transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:-rotate-1"
+        >
+          <div className="flex h-7 items-center gap-1.5 bg-ink-100 dark:bg-ink-900 px-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          </div>
+          <div className="aspect-[16/9] overflow-hidden">
+            {!imageFailed ? (
+              <img
+                src={image}
+                alt={`Aperçu du projet ${title}`}
+                loading="lazy"
+                onError={() => setImageFailed(true)}
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-ink-300 dark:text-ink-600">
+                {Icon ? <Icon size={48} strokeWidth={1.25} /> : <LayoutTemplate size={48} strokeWidth={1.25} />}
+              </div>
+            )}
+          </div>
         </div>
-
-        <h3 className="font-display text-lg font-semibold text-ink-950 dark:text-white">{title}</h3>
-        <p className="text-sm leading-relaxed text-ink-500 dark:text-ink-400 flex-1">{description}</p>
-
-        <ul className="flex flex-wrap gap-2 pt-2">
-          {stack.map((tech) => (
-            <li key={tech}>
-              <Badge>{tech}</Badge>
-            </li>
-          ))}
-        </ul>
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -13,15 +13,16 @@ const line = {
 };
 
 /**
- * Élément signature du Hero : une fenêtre de code animée qui se "tape" au
- * chargement de la page. `fields` est une liste de { key, value } — les
+ * Élément signature : une fenêtre de code animée qui se "tape" quand elle
+ * arrive à l'écran. `fields` est une liste de { key, value } — les
  * données proviennent de src/data/portfolioData.js, rien n'est en dur ici.
  */
 export default function CodeWindow({ fileName = "profil.js", variableName = "developpeur", fields = [] }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24, rotate: -1 }}
-      animate={{ opacity: 1, y: 0, rotate: -1 }}
+      whileInView={{ opacity: 1, y: 0, rotate: -1 }}
+      viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className="surface w-full max-w-md rounded-2xl overflow-hidden shadow-2xl shadow-ink-950/10 dark:shadow-black/40"
     >
@@ -37,7 +38,8 @@ export default function CodeWindow({ fileName = "profil.js", variableName = "dev
       <motion.div
         variants={container}
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.4 }}
         className="p-5 font-mono text-[13px] sm:text-sm leading-relaxed"
       >
         <motion.p variants={line} className="text-ink-400 dark:text-ink-500">

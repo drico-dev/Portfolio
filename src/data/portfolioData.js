@@ -48,6 +48,14 @@ export const personalInfo = {
   email: "angecedric766@gmail.com",
   phone: "+225 01 40 58 64 40",
   availability: "Disponible pour de nouvelles missions",
+  // Phrase d'accroche de la section À propos
+  statement: "Je conçois des sites et des applications qui allient code propre, interfaces rapides et résultats concrets.",
+  // Grand mot en filigrane derrière la photo du Hero
+  heroWatermark: "DÉVELOPPEUR",
+  // Étiquettes qui flottent autour de la photo du Hero
+  heroTags: ["Web & Mobile", "React · Node.js", "UI Design"],
+  // Étiquettes de la carte « méthode » de la section À propos
+  approachTags: ["Code propre", "Interfaces rapides", "Responsive", "Accessibilité"],
   avatar: "/assets/images/profil/profile.jpeg",
   cvFile: "/assets/documents/CV ange-cedric.pdf",
 };
@@ -124,6 +132,16 @@ export const skillCategories = [
     icon: Wrench,
     skills: ["Git / GitHub", "Vite", "Vercel / Netlify", "Responsive & accessibilité"],
   },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Bandeaux défilants de la section Compétences                      */
+/* ------------------------------------------------------------------ */
+
+// Deux rangées qui défilent en sens opposé. Gardez des noms courts.
+export const marqueeRows = [
+  ["React", "Node.js", "Tailwind CSS", "PostgreSQL", "React Native", "Supabase", "Express"],
+  ["Figma", "Firebase", "Socket.io", "JavaScript", "Vite", "Git", "UI Design"],
 ];
 
 /* ------------------------------------------------------------------ */

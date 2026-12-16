@@ -5,6 +5,7 @@ import { navLinks, personalInfo } from "../../data/portfolioData.js";
 import { useActiveSection } from "../../hooks/useActiveSection.js";
 import ThemeToggle from "../ui/ThemeToggle.jsx";
 import Button from "../ui/Button.jsx";
+import PillButton from "../ui/PillButton.jsx";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -69,9 +70,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle />
-          <Button href={personalInfo.cvFile} download size="sm" icon={FileDown}>
-            CV
-          </Button>
+          <PillButton href="#contact">Me contacter</PillButton>
         </div>
 
         {/* Bouton menu mobile */}
