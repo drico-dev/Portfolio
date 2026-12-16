@@ -18,9 +18,10 @@ const TONES = {
 /**
  * Bouton « pilule + rond flèche » : un libellé dans une pilule, collé à un
  * rond qui porte la flèche. Au survol, un fond bleu monte dans la pilule et
- * la flèche pivote.
+ * la flèche pivote. Rendu en <a> si `href` est fourni, en <button> sinon.
  */
-export default function PillButton({ href, children, tone = "default", icon: Icon = ArrowRight, className = "", ...props }) {
+export default function PillButton({ href, children, tone = "default", icon: Icon = ArrowRight, rotateIcon = true, className = "", ...props }) {
+  const Tag = href ? "a" : "button";
   const styles = TONES[tone] ?? TONES.default;
   const piece = `relative isolate overflow-hidden ${styles.pill}
     before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] ${styles.fill}
@@ -28,11 +29,11 @@ export default function PillButton({ href, children, tone = "default", icon: Ico
     group-hover:before:translate-y-0 transition-colors duration-300 ${styles.hoverText}`;
 
   return (
-    <a href={href} className={`group inline-flex items-center ${className}`} {...props}>
+    <Tag href={href} className={`group inline-flex items-center ${className}`} {...props}>
       <span className={`${piece} inline-flex h-12 items-center rounded-full px-6 text-sm font-medium`}>{children}</span>
       <span className={`${piece} -ml-1 inline-flex h-12 w-12 items-center justify-center rounded-full before:delay-75`}>
-        <Icon size={18} className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45" />
+        <Icon size={18} className={`transition-transform duration-500 ease-signature ${rotateIcon ? "group-hover:-rotate-45" : "group-hover:scale-110"}`} />
       </span>
-    </a>
+    </Tag>
   );
 }

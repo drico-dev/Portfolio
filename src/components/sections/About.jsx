@@ -6,6 +6,7 @@ import CodeWindow from "../ui/CodeWindow.jsx";
 import CountUp from "../ui/CountUp.jsx";
 import PillButton from "../ui/PillButton.jsx";
 import SplitWords from "../ui/SplitWords.jsx";
+import SectionLabel from "../ui/SectionLabel.jsx";
 
 // Les 2 premières compétences des catégories "clés" pour le bloc de code.
 const codeStack = skillCategories
@@ -32,9 +33,8 @@ export default function About() {
 
       gsap
         .timeline({ scrollTrigger: { trigger: ".about-intro", start: "top 80%", once: true } })
-        .from(".about-eyebrow", { y: 16, autoAlpha: 0, duration: 0.9 })
-        .from(".about-statement .split-word", { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.03 }, 0.05)
-        .from(".about-bio, .about-cta", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.5);
+        .from(".about-statement .split-word", { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.03 }, 0.15)
+        .from(".about-bio, .about-cta", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.6);
 
       gsap.from(".bento-tile", {
         y: 48,
@@ -62,7 +62,9 @@ export default function About() {
       <div ref={ref} className="section-shell flex flex-col gap-16 sm:gap-20">
         {/* Accroche */}
         <div className="about-intro grid gap-6 lg:grid-cols-12">
-          <span className="about-eyebrow eyebrow lg:col-span-4 lg:pt-3">{"// 01 — À propos"}</span>
+          <div className="lg:col-span-4">
+            <SectionLabel index={1} label="À propos" />
+          </div>
 
           <div className="lg:col-span-8 flex flex-col gap-7">
             <h2 className="about-statement text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-ink-950 dark:text-white">
@@ -110,8 +112,7 @@ export default function About() {
                 <CountUp value={fourthStat.value} className="font-display text-5xl font-semibold tracking-tight text-ink-950 dark:text-white" />
                 <span className="text-sm text-ink-500 dark:text-ink-400">{fourthStat.label}</span>
               </div>
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-azure-500/10 px-3.5 py-1.5 text-sm font-medium text-azure-700 dark:text-azure-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-azure-500" />
+              <span className="relative z-10 w-fit -rotate-[4deg] rounded-full bg-azure-600 px-4 py-1.5 text-sm font-medium text-white shadow-lg shadow-azure-600/25">
                 {thirdStat.value} {thirdStat.label.toLowerCase()}
               </span>
               <div aria-hidden="true" className="absolute -right-16 -bottom-16 h-48 w-48 rounded-full bg-azure-400/25 blur-3xl" />

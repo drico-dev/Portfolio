@@ -6,6 +6,7 @@ import { useActiveSection } from "../../hooks/useActiveSection.js";
 import ThemeToggle from "../ui/ThemeToggle.jsx";
 import Button from "../ui/Button.jsx";
 import PillButton from "../ui/PillButton.jsx";
+import Logo from "../ui/Logo.jsx";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,10 +38,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="section-shell flex items-center justify-between h-16 sm:h-20">
-        <a href="#accueil" className="font-display font-semibold text-lg text-ink-950 dark:text-white">
-          <span className="text-azure-600 dark:text-azure-400">{"<"}</span>
-          {personalInfo.initials}
-          <span className="text-azure-600 dark:text-azure-400">{" />"}</span>
+        <a href="#accueil" aria-label="Dricx Studio, retour à l'accueil" className="shrink-0">
+          <Logo className="h-9 sm:h-11 w-auto" />
         </a>
 
         {/* Navigation desktop */}

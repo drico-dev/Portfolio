@@ -1,25 +1,24 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "../../lib/gsap.js";
 import SplitWords from "./SplitWords.jsx";
+import SectionLabel from "./SectionLabel.jsx";
 
 const TONE_STYLES = {
   default: {
-    eyebrow: "",
     title: "text-ink-950 dark:text-white",
     description: "text-ink-500 dark:text-ink-400",
   },
   // Sur fond bleu (section « brand »)
   inverse: {
-    eyebrow: "text-azure-100! dark:text-azure-100!",
     title: "text-white",
     description: "text-azure-100",
   },
 };
 
 /**
- * En-tête de section standard : eyebrow (style commentaire de code),
+ * En-tête de section standard : étiquette numérotée (voir SectionLabel),
  * titre révélé mot par mot au scroll, et description optionnelle.
- * `index` sert à numéroter l'eyebrow.
+ * `index` sert à numéroter l'étiquette.
  */
 export default function SectionHeading({ index, eyebrow, title, description, align = "left", tone = "default" }) {
   const ref = useRef(null);
@@ -35,20 +34,15 @@ export default function SectionHeading({ index, eyebrow, title, description, ali
       });
 
       timeline
-        .from(".heading-fade", { y: 16, autoAlpha: 0, duration: 0.9 })
-        .from(".split-word", { yPercent: 115, rotate: 5, duration: 1.2, stagger: 0.05 }, 0.05)
-        .from(".heading-description", { y: 20, autoAlpha: 0, duration: 1 }, 0.35);
+        .from(".split-word", { yPercent: 115, rotate: 5, duration: 1.2, stagger: 0.05 }, 0.15)
+        .from(".heading-description", { y: 20, autoAlpha: 0, duration: 1 }, 0.45);
     },
     { scope: ref }
   );
 
   return (
     <div ref={ref} className={`flex flex-col gap-3 max-w-2xl ${alignment}`}>
-      <span className={`eyebrow heading-fade ${styles.eyebrow}`}>
-        {"// "}
-        {typeof index === "number" ? `${String(index).padStart(2, "0")} — ` : ""}
-        {eyebrow}
-      </span>
+      <SectionLabel index={index} label={eyebrow} tone={tone === "inverse" ? "inverse" : "default"} className="mb-2" />
       <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1] ${styles.title}`}>
         <SplitWords text={title} />
       </h2>

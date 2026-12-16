@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { LayoutTemplate } from "lucide-react";
-import Badge from "./Badge.jsx";
 import PillButton from "./PillButton.jsx";
 import { GithubIcon } from "./BrandIcons.jsx";
 
@@ -13,7 +12,15 @@ import { GithubIcon } from "./BrandIcons.jsx";
  * une vignette de repli est affichée, pour ne jamais casser la mise en page.
  */
 export default function ProjectCard({ project, index = 0 }) {
-  const { title, description, image, stack = [], links = {}, icon: Icon, category } = project;
+  const { title, description, image, stack = [], links = {}, icon: Icon, category, type, role, year } = project;
+
+  // Fiche technique façon cartel de musée : les lignes sans valeur ne s'affichent pas.
+  const facts = [
+    { label: "Type", value: type || category },
+    { label: "Stack", value: stack.join(", ") },
+    { label: "Mon rôle", value: role },
+    { label: "Année", value: year },
+  ].filter((fact) => fact.value);
   const [imageFailed, setImageFailed] = useState(false);
   const imageFirst = index % 2 === 1;
 
@@ -23,11 +30,12 @@ export default function ProjectCard({ project, index = 0 }) {
         bg-white dark:bg-ink-900 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10
         shadow-[0_30px_60px_-30px_rgb(5_7_13/0.25)] dark:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]"
     >
+      {/* Voile qui assombrit la carte quand la suivante s'empile dessus (animé dans Projects) */}
+      <div aria-hidden="true" className="project-dim pointer-events-none absolute inset-0 z-10 bg-ink-950 opacity-0" />
       {/* Texte */}
       <div className={`relative flex flex-col justify-between gap-8 lg:col-span-5 ${imageFirst ? "lg:order-2" : ""}`}>
         <div className="flex flex-col gap-5">
-          <div className="flex items-center justify-between gap-4">
-            <Badge tone="azure">{category}</Badge>
+          <div className="flex justify-end">
             <span aria-hidden="true" className="font-display text-6xl sm:text-7xl font-semibold leading-none tracking-tighter text-ink-950/6 dark:text-white/6">
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -36,13 +44,14 @@ export default function ProjectCard({ project, index = 0 }) {
             {title}
           </h3>
           <p className="text-sm sm:text-base leading-relaxed text-ink-500 dark:text-ink-400">{description}</p>
-          <ul className="flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <li key={tech}>
-                <Badge>{tech}</Badge>
-              </li>
+          <dl className="border-b border-ink-100 dark:border-white/10 text-sm">
+            {facts.map(({ label, value }) => (
+              <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-ink-100 dark:border-white/10 py-2.5">
+                <dt className="text-ink-400 dark:text-ink-500">{label}</dt>
+                <dd className="font-medium text-ink-800 dark:text-ink-200">{value}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
 
         {(links.demo || links.code) && (
@@ -91,6 +100,7 @@ export default function ProjectCard({ project, index = 0 }) {
                 src={image}
                 alt={`Aperçu du projet ${title}`}
                 loading="lazy"
+                decoding="async"
                 onError={() => setImageFailed(true)}
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />

@@ -6,6 +6,7 @@ import Button from "../ui/Button.jsx";
 import PillButton from "../ui/PillButton.jsx";
 import SplitWords from "../ui/SplitWords.jsx";
 import CountUp from "../ui/CountUp.jsx";
+import LocalClock from "../ui/LocalClock.jsx";
 
 // Position et inclinaison de chaque étiquette flottante autour de la photo.
 const TAG_POSITIONS = [
@@ -87,12 +88,13 @@ export default function Hero() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end pt-10 sm:pt-16">
           {/* Texte */}
           <div className="hero-copy order-2 lg:order-1 lg:col-span-5 relative z-20 flex flex-col gap-5 lg:-mr-24 lg:pb-4">
-            <div className="hero-badge inline-flex w-fit items-center gap-2 rounded-full bg-white/60 dark:bg-white/5 border border-white/80 dark:border-white/10 backdrop-blur px-3.5 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <div className="hero-badge inline-flex w-fit items-center gap-3 rounded-full bg-white/60 dark:bg-white/5 border border-white/80 dark:border-white/10 backdrop-blur px-3.5 py-1.5 text-xs font-mono text-ink-600 dark:text-ink-300">
+              <LocalClock timeZone={personalInfo.timeZone} city={personalInfo.city} />
+              <span aria-hidden="true" className="h-3.5 w-px bg-ink-300 dark:bg-white/20" />
+              <span>
+                <span className="sm:hidden">{personalInfo.availabilityShort}</span>
+                <span className="hidden sm:inline">{personalInfo.availability}</span>
               </span>
-              <span className="text-xs font-mono text-ink-600 dark:text-ink-300">{personalInfo.availability}</span>
             </div>
 
             <p className="hero-greeting text-lg text-ink-600 dark:text-ink-300">
@@ -103,7 +105,7 @@ export default function Hero() {
               <SplitWords
                 segments={[
                   { text: "Développeur" },
-                  { text: "Web & Mobile.", className: "text-azure-600 dark:text-azure-400" },
+                  { text: "Web & Mobile", className: "text-azure-600 dark:text-azure-400" },
                 ]}
               />
             </h1>
@@ -143,7 +145,7 @@ export default function Hero() {
               {personalInfo.heroTags.map((tag, index) => (
                 <span key={tag} className={`hero-tag absolute ${TAG_POSITIONS[index % TAG_POSITIONS.length]}`}>
                   <span
-                    className="hero-tag-float inline-block whitespace-nowrap rounded-full bg-white/90 dark:bg-ink-800/90 backdrop-blur
+                    className="hero-tag-float inline-block whitespace-nowrap rounded-full bg-white dark:bg-ink-800
                       px-4 py-2 text-sm font-medium text-ink-800 dark:text-ink-100 shadow-lg shadow-ink-950/10 dark:shadow-black/30
                       border border-white dark:border-white/10"
                   >

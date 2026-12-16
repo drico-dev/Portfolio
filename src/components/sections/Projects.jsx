@@ -46,19 +46,19 @@ export default function Projects() {
         items.forEach((item, index) => {
           const next = items[index + 1];
           if (!next) return;
-          // fromTo : GSAP ne sait pas interpoler depuis `filter: none`, on donne le départ.
-          gsap.fromTo(item.querySelector(".project-card"), { scale: 1, filter: "brightness(1)" }, {
-            scale: 0.92,
-            filter: "brightness(0.9)",
-            ease: "none",
-            transformOrigin: "50% 0%",
-            scrollTrigger: {
-              trigger: next,
-              start: "top bottom",
-              end: `top ${96 + (index + 1) * STACK_OFFSET}px`,
-              scrub: true,
-            },
-          });
+          // L'assombrissement passe par l'opacité d'un voile (géré par la carte
+          // graphique) plutôt que par `filter`, qui repeint toute la carte.
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: next,
+                start: "top bottom",
+                end: `top ${96 + (index + 1) * STACK_OFFSET}px`,
+                scrub: true,
+              },
+            })
+            .fromTo(item.querySelector(".project-card"), { scale: 1 }, { scale: 0.92, ease: "none", transformOrigin: "50% 0%" }, 0)
+            .fromTo(item.querySelector(".project-dim"), { opacity: 0 }, { opacity: 0.12, ease: "none" }, 0);
         });
       });
     },

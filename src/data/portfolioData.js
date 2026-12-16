@@ -19,7 +19,6 @@ import {
   Database,
   Layers,
   Rocket,
-  MessageCircle,
   Mail,
   Phone,
   MapPin,
@@ -43,11 +42,18 @@ export const personalInfo = {
   role: "Développeur Web & Mobile",
   tagline: "Je construis des sites et applications rapides, soignés et pensés pour convertir.",
   location: "Abidjan, Côte d'Ivoire",
+  // Horloge en direct du badge du Hero (fuseau IANA + ville affichée)
+  timeZone: "Africa/Abidjan",
+  city: "Abidjan",
   bio:
     "Développeur web & mobile freelance basé à Abidjan, je conçois des sites vitrines, des applications sur mesure et des outils métier (React, Tailwind CSS, Node.js) pour des restaurants, cliniques, boutiques et entreprises. Mon approche : du code propre, des interfaces rapides, et des livrables réellement fonctionnels — pas de simples maquettes.",
   email: "angecedric766@gmail.com",
   phone: "+225 01 40 58 64 40",
+  // Numéro WhatsApp au format international, chiffres uniquement (sans +, espaces ni 0 initial superflu)
+  whatsapp: "2250140586440",
   availability: "Disponible pour de nouvelles missions",
+  // Version courte, affichée sur petit écran dans le badge du Hero
+  availabilityShort: "Disponible",
   // Phrase d'accroche de la section À propos
   statement: "Je conçois des sites et des applications qui allient code propre, interfaces rapides et résultats concrets.",
   // Grand mot en filigrane derrière la photo du Hero
@@ -60,10 +66,18 @@ export const personalInfo = {
   cvFile: "/assets/documents/CV ange-cedric.pdf",
 };
 
+/**
+ * Construit un lien WhatsApp (wa.me), avec un message pré-rempli facultatif.
+ * Tous les liens WhatsApp du site passent par ici : changer `personalInfo.whatsapp`
+ * suffit à mettre à jour le site entier.
+ */
+export const whatsappLink = (message = "") =>
+  `https://wa.me/${personalInfo.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+
 export const socialLinks = [
   { id: "github", label: "GitHub", href: "https://github.com/drico-dev", icon: GithubIcon },
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ange-cedric-n-goran-374236404", icon: LinkedinIcon },
-  { id: "whatsapp", label: "WhatsApp", href: "https://wa.me/2250140586440", icon: WhatsappIcon },
+  { id: "whatsapp", label: "WhatsApp", href: whatsappLink(), icon: WhatsappIcon },
   { id: "email", label: "Email", href: "mailto:angecedric766@gmail.com", icon: Mail },
 ];
 
@@ -195,7 +209,9 @@ export const services = [
 
 /* ------------------------------------------------------------------ */
 /*  Réalisations / Projets                                            */
-/*  category sert au filtrage dans la section "Réalisations"          */
+/*  category sert au filtrage dans la section "Réalisations".         */
+/*  type, stack, role et year remplissent la fiche technique de la    */
+/*  carte ; une ligne vide ("") n'est pas affichée.                   */
 /* ------------------------------------------------------------------ */
 
 export const projectCategories = ["Tous", "Sites vitrines", "Applications", "Identité visuelle"];
@@ -208,7 +224,10 @@ export const projects = [
     description:
       "Site vitrine haut de gamme pour un restaurant de cuisine contemporaine : menu filtrable par catégorie, galerie, réservation en ligne et call-to-action WhatsApp direct.",
     stack: ["React", "Tailwind CSS", "DaisyUI","JavaScript"],
-    image: "/assets/projects/lulu-restaurant.png",
+    type: "Site vitrine",
+    role: "Design & développement",
+    year: "",
+    image: "/assets/projects/lulu-restaurant.webp",
     links: { demo: "", code: "" },
     featured: true,
   },
@@ -221,7 +240,10 @@ export const projects = [
     description:
       "Site premium pour présenter une offre de développement web freelance : formules tarifaires, processus en 4 étapes, réalisations et prise de contact via WhatsApp.",
     stack: ["React", "Tailwind CSS", "Vite", "JavaScript"],
-    image: "/assets/projects/site-agence.png", 
+    type: "Site vitrine",
+    role: "Design & développement",
+    year: "",
+    image: "/assets/projects/site-agence.webp", 
     links: { demo: "", code: "https://github.com/drico-dev/Site-vitrine-Drico-dev" },
     featured: false,
   },
@@ -233,7 +255,10 @@ export const projects = [
     description:
       "Site de présentation pour une agence forestière, avec un design éco-responsable et une navigation intuitive.",
     stack: ["React", "Tailwind CSS", "Vite", "JavaScript"],
-    image: "/assets/projects/agence-forestiere.png",
+    type: "Site vitrine",
+    role: "Design & développement",
+    year: "",
+    image: "/assets/projects/agence-forestiere.webp",
     links: { demo: "", code: "https://github.com/drico-dev/projet-site-f-ret" },
     featured: false,
   },
@@ -244,7 +269,10 @@ export const projects = [
     description:
       "présentation de ma personne, de mes compétences et de mes réalisations en tant que développeur web et mobile freelance.",
     stack: ["React", "Tailwind CSS", "Vite", "JavaScript"],
-    image: "/assets/projects/portfolio.png",
+    type: "Site vitrine",
+    role: "Design & développement",
+    year: "2026",
+    image: "/assets/projects/portfolio.webp",
     links: { demo: "", code: "" },
     featured: false,
   },
@@ -259,8 +287,38 @@ export const contactMethods = [
   { id: "email", icon: Mail, label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}` },
   { id: "phone", icon: Phone, label: "Téléphone", value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/\s+/g, "")}` },
   { id: "location", icon: MapPin, label: "Localisation", value: personalInfo.location, href: "" },
-  { id: "whatsapp", icon: MessageCircle, label: "WhatsApp", value: "Discuter d'un projet", href: "https://wa.me/2250140586440" },
 ];
+
+// Formulaire de contact : à l'envoi, il ouvre WhatsApp avec un message pré-rempli.
+export const contactForm = {
+  // Message d'ouverture du bouton « Discuter sur WhatsApp » (sans passer par le formulaire)
+  quickMessage: "Bonjour Ange-Cédric, je vous contacte depuis votre portfolio.",
+  projectTypes: [
+    "Site vitrine",
+    "E-commerce",
+    "Application web",
+    "Application mobile",
+    "Identité visuelle",
+    "Autre",
+  ],
+  placeholders: {
+    name: "Votre nom ou entreprise",
+    message: "Décrivez votre projet : objectif, délai, budget approximatif…",
+  },
+  submitLabel: "Envoyer sur WhatsApp",
+  note: "Le bouton ouvre WhatsApp avec votre message déjà rédigé : il ne reste qu'à l'envoyer.",
+};
+
+// Message envoyé sur WhatsApp à partir des champs du formulaire
+export const buildContactMessage = ({ name, projectType, message }) =>
+  [
+    `Bonjour Ange-Cédric, je suis ${name}.`,
+    projectType ? `Type de projet : ${projectType}` : null,
+    "",
+    message,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
 
 /* ------------------------------------------------------------------ */
 /*  Footer                                                             */
