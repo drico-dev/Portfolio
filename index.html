@@ -4,8 +4,22 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio de développeur web & mobile — création de sites, applications et outils sur mesure." />
+    <meta name="description" content="Ange-Cédric N'Goran, fondateur de Dricx Studio — développeur web & mobile à Abidjan : sites, applications et outils sur mesure." />
     <meta name="theme-color" content="#050B16" />
+    <script>
+      // Thème selon l'heure locale, appliqué avant l'affichage (évite un flash du mauvais thème).
+      // Mêmes règles que src/context/ThemeContext.jsx : sombre de 19 h à 7 h, sauf choix manuel encore valable.
+      (function () {
+        try {
+          var hour = new Date().getHours();
+          var theme = hour >= 19 || hour < 7 ? "dark" : "light";
+          var override = JSON.parse(localStorage.getItem("portfolio-theme-override") || "null");
+          if (override && override.until > Date.now()) theme = override.theme;
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,11 +27,11 @@
       rel="stylesheet"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ange-Cédric N'Goran — Développeur Web & Mobile" />
-    <meta property="og:description" content="Sites vitrines, applications web et mobiles sur mesure. Basé à Abidjan." />
+    <meta property="og:title" content="Ange-Cédric N'Goran — Fondateur de Dricx Studio" />
+    <meta property="og:description" content="Développeur web & mobile, fondateur de Dricx Studio. Sites vitrines, applications web et mobiles sur mesure. Basé à Abidjan." />
     <meta property="og:image" content="https://portfolio-8d239.web.app/assets/projects/portfolio.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Ange-Cédric N'Goran — Développeur Web & Mobile</title>
+    <title>Ange-Cédric N'Goran — Fondateur de Dricx Studio</title>
   </head>
   <body>
     <div id="root"></div>

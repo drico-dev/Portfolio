@@ -98,7 +98,9 @@ export default function Hero() {
             </div>
 
             <p className="hero-greeting text-lg text-ink-600 dark:text-ink-300">
-              Salut, je suis <span className="font-semibold text-ink-950 dark:text-white">{personalInfo.name}</span>.
+              Salut, je suis <span className="font-semibold text-ink-950 dark:text-white">{personalInfo.name}</span>,{" "}
+              {personalInfo.companyRole} de{" "}
+              <span className="font-semibold text-azure-600 dark:text-azure-400">{personalInfo.company}</span>.
             </p>
 
             <h1 className="hero-title font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tighter text-ink-950 dark:text-white">

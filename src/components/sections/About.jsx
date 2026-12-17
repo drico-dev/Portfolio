@@ -16,6 +16,7 @@ const codeStack = skillCategories
 const codeFields = [
   { key: "nom", value: personalInfo.name },
   { key: "role", value: personalInfo.role },
+  { key: "studio", value: personalInfo.company },
   { key: "stack", value: codeStack },
   { key: "localisation", value: personalInfo.location },
 ];

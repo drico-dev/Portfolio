@@ -40,13 +40,16 @@ export const personalInfo = {
   name: "Ange-Cédric N'Goran",
   initials: "Drico-Dev",
   role: "Développeur Web & Mobile",
+  // Entreprise fondée, affichée dans le Hero et la section À propos
+  company: "Dricx Studio",
+  companyRole: "fondateur",
   tagline: "Je construis des sites et applications rapides, soignés et pensés pour convertir.",
   location: "Abidjan, Côte d'Ivoire",
   // Horloge en direct du badge du Hero (fuseau IANA + ville affichée)
   timeZone: "Africa/Abidjan",
   city: "Abidjan",
   bio:
-    "Développeur web & mobile freelance basé à Abidjan, je conçois des sites vitrines, des applications sur mesure et des outils métier (React, Tailwind CSS, Node.js) pour des restaurants, cliniques, boutiques et entreprises. Mon approche : du code propre, des interfaces rapides, et des livrables réellement fonctionnels — pas de simples maquettes.",
+    "Fondateur de Dricx Studio et développeur web & mobile basé à Abidjan, je conçois des sites vitrines, des applications sur mesure et des outils métier (React, Tailwind CSS, Node.js) pour des restaurants, cliniques, boutiques et entreprises. Mon approche : du code propre, des interfaces rapides, et des livrables réellement fonctionnels — pas de simples maquettes.",
   email: "angecedric766@gmail.com",
   phone: "+225 01 40 58 64 40",
   // Numéro WhatsApp au format international, chiffres uniquement (sans +, espaces ni 0 initial superflu)
