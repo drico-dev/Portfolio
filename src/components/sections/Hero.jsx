@@ -124,7 +124,13 @@ export default function Hero() {
 
           {/* Photo dans l'arche + étiquettes flottantes */}
           <div className="hero-arch-wrap order-1 lg:order-2 lg:col-span-4 relative z-10 mx-auto w-[min(72vw,21rem)] lg:w-full">
-            <div className="hero-arch relative aspect-3/4 rounded-t-full overflow-hidden bg-linear-to-b from-azure-500 via-azure-400 to-transparent">
+            {/*
+              L'arche est découpée par clip-path (demi-cercle en haut : rayon = moitié de la largeur,
+              soit 50 % de la largeur et 37,5 % de la hauteur pour un format 3/4). Un simple
+              border-radius + overflow-hidden ne suffit pas : sur mobile (Safari notamment), la photo
+              animée en zoom passe sur un calque GPU qui ignore l'arrondi et s'affiche carrée.
+            */}
+            <div className="hero-arch relative aspect-3/4 rounded-t-full overflow-hidden isolate [clip-path:inset(0_round_50%_50%_0_0/37.5%_37.5%_0_0)] bg-linear-to-b from-azure-500 via-azure-400 to-transparent">
               {!imageFailed ? (
                 <img
                   src={personalInfo.avatar}
