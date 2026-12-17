@@ -9,35 +9,47 @@
   --font-body: "Inter", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Neutres (bases noir / blanc, teintées de bleu très sombre) */
-  --color-ink-950: #05070d;
-  --color-ink-900: #090d16;
-  --color-ink-800: #10141f;
-  --color-ink-700: #1a2130;
-  --color-ink-600: #2a3346;
-  --color-ink-500: #5b6478;
-  --color-ink-400: #8891a3;
-  --color-ink-300: #b7bfcc;
-  --color-ink-200: #dde1e8;
-  --color-ink-100: #eef1f5;
-  --color-ink-50: #f7f9fb;
+  /*
+   * Palette Dricx Studio
+   *   #0B2D56 bleu nuit  → navy-900
+   *   #1D6FD6 bleu       → azure-600 (couleur principale : liens, boutons)
+   *   #00B4FF cyan       → azure-400 (accents, texte d'accent en mode sombre)
+   *   #F1F7FF bleu clair → mist-50 / azure-50 (fonds clairs)
+   * Le cyan est trop clair pour du texte sur fond clair : en mode clair,
+   * le texte d'accent utilise azure-600.
+   */
 
-  /* Bleu de marque (accent principal) */
-  --color-azure-700: #1a3fc4;
-  --color-azure-600: #1d4ed8;
-  --color-azure-500: #2563eb;
-  --color-azure-400: #3b82f6;
-  --color-azure-300: #60a5fa;
-  --color-azure-200: #93c5fd;
-  --color-azure-100: #dbeafe;
+  /* Neutres, teintés du bleu nuit de la marque */
+  --color-ink-950: #050b16;
+  --color-ink-900: #0a1424;
+  --color-ink-800: #111e33;
+  --color-ink-700: #1c2b44;
+  --color-ink-600: #2d3d58;
+  --color-ink-500: #5a6a82;
+  --color-ink-400: #8794aa;
+  --color-ink-300: #b5c0d1;
+  --color-ink-200: #dbe3ee;
+  --color-ink-100: #ecf1f8;
+  --color-ink-50: #f5f9fe;
 
-  /* Bleu nuit (sections sombres) et gris bleuté (fonds clairs) */
-  --color-navy-950: #050d33;
-  --color-navy-900: #0a1a52;
-  --color-navy-800: #13286e;
-  --color-mist-200: #d6dbe8;
-  --color-mist-100: #e5e9f2;
-  --color-mist-50: #eef1f7;
+  /* Bleus de marque : du bleu #1D6FD6 au cyan #00B4FF */
+  --color-azure-800: #134c96;
+  --color-azure-700: #175bb3;
+  --color-azure-600: #1d6fd6;
+  --color-azure-500: #1a80e5;
+  --color-azure-400: #00b4ff;
+  --color-azure-300: #4fcbff;
+  --color-azure-200: #99e0ff;
+  --color-azure-100: #dcf3ff;
+  --color-azure-50: #f1f7ff;
+
+  /* Bleu nuit (sections sombres) et bleu clair (fonds clairs) */
+  --color-navy-950: #061a33;
+  --color-navy-900: #0b2d56;
+  --color-navy-800: #12407a;
+  --color-mist-200: #d2e1f5;
+  --color-mist-100: #e4eefb;
+  --color-mist-50: #f1f7ff;
 
   --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -95,8 +107,8 @@
   /* Halo bleu des sections bleu nuit */
   .navy-glow {
     background-image:
-      radial-gradient(ellipse 70% 55% at 50% 0%, rgb(59 130 246 / 0.35), transparent 70%),
-      radial-gradient(ellipse 45% 35% at 100% 55%, rgb(37 99 235 / 0.22), transparent 70%);
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgb(29 111 214 / 0.4), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 100% 55%, rgb(0 180 255 / 0.18), transparent 70%);
   }
 
   .grid-fade-mask {

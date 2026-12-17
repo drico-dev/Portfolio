@@ -19,8 +19,8 @@ const TEXTURES = {
 const TONES = {
   // Suit le thème du site : version claire, puis version sombre avec .dark
   auto: {
-    text: "fill-[#0B2D56] dark:fill-white",
-    studio: "fill-[#1D6FD6] dark:fill-[#00B4FF]",
+    text: "fill-navy-900 dark:fill-white",
+    studio: "fill-azure-600 dark:fill-azure-400",
     divider: "stroke-[#99C4EE] dark:stroke-white/25",
     textures: [
       { set: TEXTURES.light, className: "dark:hidden" },
@@ -30,7 +30,7 @@ const TONES = {
   // Toujours sur fond sombre (pied de page bleu nuit)
   inverse: {
     text: "fill-white",
-    studio: "fill-[#00B4FF]",
+    studio: "fill-azure-400",
     divider: "stroke-white/25",
     textures: [{ set: TEXTURES.dark, className: "" }],
   },

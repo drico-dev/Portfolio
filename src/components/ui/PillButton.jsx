@@ -10,7 +10,7 @@ const TONES = {
   // Sur fond bleu nuit ou dégradé
   light: {
     pill: "bg-white text-ink-950",
-    fill: "before:bg-azure-500",
+    fill: "before:bg-azure-600",
     hoverText: "group-hover:text-white",
   },
 };

@@ -43,7 +43,7 @@ export default function CodeWindow({ fileName = "profil.js", variableName = "dev
         className="p-5 font-mono text-[13px] sm:text-sm leading-relaxed"
       >
         <motion.p variants={line} className="text-ink-400 dark:text-ink-500">
-          <span className="text-azure-500">const</span> {variableName} = {"{"}
+          <span className="text-azure-600 dark:text-azure-400">const</span> {variableName} = {"{"}
         </motion.p>
 
         {fields.map(({ key, value }) => (
