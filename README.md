@@ -59,7 +59,7 @@ fichiers ne sont pas présents — le site ne casse jamais visuellement en atten
 |---|---|
 | Photo de profil | `public/assets/images/profil/profile.jpeg` |
 | CV (PDF) | `public/assets/documents/CV ange-cedric.pdf` |
-| Captures des projets | `public/assets/projects/<nom-du-projet>.png` |
+| Captures des projets | `public/assets/projects/<nom-du-projet>.webp` |
 | Favicon | `public/assets/favicon.svg` (déjà fourni) |
 
 Si vous renommez un fichier, mettez à jour le chemin correspondant dans
